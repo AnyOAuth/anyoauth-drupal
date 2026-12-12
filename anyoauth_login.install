@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for AnyOAuth Login.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Install the AnyOAuth subject base field.
+ */
+function anyoauth_login_install(): void {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('user');
+  $fields = anyoauth_login_entity_base_field_info($entity_type);
+
+  if (isset($fields['anyoauth_subject']) && !$manager->getFieldStorageDefinition('anyoauth_subject', 'user')) {
+    $manager->installFieldStorageDefinition('anyoauth_subject', 'user', 'anyoauth_login', $fields['anyoauth_subject']);
+  }
+}
+
+/**
+ * Add the AnyOAuth subject field to existing sites.
+ */
+function anyoauth_login_update_10001(): void {
+  anyoauth_login_install();
+}

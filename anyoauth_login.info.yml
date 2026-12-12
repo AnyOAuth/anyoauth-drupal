@@ -1,0 +1,6 @@
+name: AnyOAuth Login
+type: module
+description: 'Sign in with Google, GitHub or passwordless email through AnyOAuth.'
+package: AnyOAuth
+core_version_requirement: ^10 || ^11
+configure: anyoauth_login.settings

@@ -1,0 +1,24 @@
+anyoauth_login.login:
+  path: '/anyoauth/login/{provider}'
+  defaults:
+    _controller: '\Drupal\anyoauth_login\Controller\AnyOAuthController::login'
+    _title: 'Sign in'
+  requirements:
+    _permission: 'access content'
+    provider: 'google|github|email'
+
+anyoauth_login.callback:
+  path: '/anyoauth/callback'
+  defaults:
+    _controller: '\Drupal\anyoauth_login\Controller\AnyOAuthController::callback'
+    _title: 'Sign in'
+  requirements:
+    _permission: 'access content'
+
+anyoauth_login.settings:
+  path: '/admin/config/people/anyoauth'
+  defaults:
+    _form: '\Drupal\anyoauth_login\Form\SettingsForm'
+    _title: 'AnyOAuth Login'
+  requirements:
+    _permission: 'administer anyoauth login'

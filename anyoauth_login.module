@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * @file
+ * AnyOAuth Login module.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Field\BaseFieldDefinition;
+
+/**
+ * Implements hook_entity_base_field_info().
+ */
+function anyoauth_login_entity_base_field_info(EntityTypeInterface $entity_type): array {
+  if ($entity_type->id() !== 'user') {
+    return [];
+  }
+
+  $fields = [];
+  $fields['anyoauth_subject'] = BaseFieldDefinition::create('string')
+    ->setLabel(t('AnyOAuth subject'))
+    ->setDescription(t('The project-scoped AnyOAuth identity. Set by the AnyOAuth Login module.'))
+    ->setReadOnly(TRUE)
+    ->setTranslatable(FALSE)
+    ->setSetting('max_length', 255)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setDisplayConfigurable('form', FALSE);
+
+  return $fields;
+}

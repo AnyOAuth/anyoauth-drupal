@@ -1,0 +1,22 @@
+anyoauth_login.settings:
+  type: config_object
+  label: 'AnyOAuth Login settings'
+  mapping:
+    client_id:
+      type: string
+      label: 'Client ID'
+    client_secret:
+      type: string
+      label: 'Client secret'
+    provider:
+      type: string
+      label: 'Default provider'
+    default_role:
+      type: string
+      label: 'New user role'
+    api_base:
+      type: string
+      label: 'API origin'
+    button_label:
+      type: string
+      label: 'Button label'

@@ -1,0 +1,6 @@
+client_id: ''
+client_secret: ''
+provider: google
+default_role: authenticated
+api_base: 'https://api.anyoauth.com'
+button_label: 'Continue with AnyOAuth'

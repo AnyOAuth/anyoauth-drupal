@@ -1,0 +1,4 @@
+administer anyoauth login:
+  title: 'Administer AnyOAuth Login'
+  description: 'Configure AnyOAuth credentials, provider and default role.'
+  restrict access: true

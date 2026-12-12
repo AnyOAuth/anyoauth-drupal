@@ -1,0 +1,4 @@
+services:
+  anyoauth_login.client:
+    class: Drupal\anyoauth_login\AnyOAuthClient
+    arguments: ['@http_client', '@config.factory']

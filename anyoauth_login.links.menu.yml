@@ -1,0 +1,5 @@
+anyoauth_login.settings:
+  title: 'AnyOAuth Login'
+  description: 'Configure the AnyOAuth provider, callback and new-user role.'
+  parent: system.admin_config_people
+  route_name: anyoauth_login.settings
